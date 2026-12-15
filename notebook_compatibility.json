@@ -21,10 +21,10 @@
   ],
   "notebooks": {
     "heartshare_harmonize_bdc.ipynb": {
-      "sha256": "48390c39aff3006003e9bd06330757fef8415251a69f09d55ae6930a12bb5b97"
+      "sha256": "e399fe57e628da5e3ffdd2743ed3e1ed51899777fc5d0489cf70aef50a551016"
     },
     "heartshare_table_one_bdc.ipynb": {
-      "sha256": "6c069254b8215b3ae7c7466ecea394489ca93747dbdf6a99962e79a91c463d8b"
+      "sha256": "7520e00083615515b328333ddd7af09c2787a368a3587fece5f82d432cd645c3"
     }
   },
   "notebook_repository": "https://github.com/ShahLab-NU/heartshare-harmonization",

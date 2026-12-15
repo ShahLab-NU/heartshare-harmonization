@@ -20,9 +20,11 @@ first run, from harmonizing one small study to a Table 1 with figures.
 
 Work with HeartShare data only inside BDC. Don't download participant-level
 data: the source files, `harmonized_long.csv`, `harmonized_lineage.parquet`, or
-any subset or copy of them. Table One exports are summary results; before
-taking any out of BDC, follow the rules in the
-[walkthrough](WALKTHROUGH.md).
+any subset or copy of them. Even outputs with no individual-level data, such
+as Table One exports, summary tables or plots, need caution before they leave
+BDC: make sure your use and sharing of them complies with the data use
+requirements of every study in your analysis. The
+[walkthrough](WALKTHROUGH.md) explains what this covers.
 
 ## Read the release notes first
 
@@ -126,6 +128,14 @@ building the table.
   heart-failure history and HF phenotype only.
 - **Variable names are unchanged.** Saved `DOMAINS` and `VARIABLES` lists still
   work.
+- **Easier notebooks.** A quick-start table at the top, and step headings
+  that say which cells to edit. Each Step 5 run gets a fresh run ID and its own
+  output folder (a dry run's folder ends in `_dryrun`), so switching
+  `DRY_RUN` no longer means rerunning Step 1. A misspelled study name stops at
+  Step 3. Table One picks your newest finished run (`RUN_DIR = "latest"`),
+  saves each configuration under `OUTPUT_SUBDIR`, and shows only the overview
+  figures inline. Its single `COHORT_FILTER` setting is replaced by
+  `COHORT_FILTERS`, a list.
 - **Fixed: Step 6 could overstate participant counts** when a run combined
   TOPCAT or SCAN-MP with other studies, with a pandas `DtypeWarning`. It now
   reads participant IDs as text. The output files and Table One were not
@@ -170,10 +180,12 @@ record is also saved in `variable_coverage.csv` and `variable_coverage.json`.
 ## Run
 
 1. Open `heartshare_harmonize_bdc.ipynb`, select studies and variables, and run
-   the dry run first. Resolve any reported missing files before setting
-   `DRY_RUN = False`. Record the printed output folder.
-2. Open `heartshare_table_one_bdc.ipynb`, set `RUN_DIR` to that output folder,
-   and run its cells. It supports baseline summaries, cohort filters, subgroup
+   the dry run first. Resolve any reported missing files, then set
+   `DRY_RUN = False` and rerun Steps 5 and 6. Step 6 ends with the run's
+   `RUN_DIR`.
+2. Open `heartshare_table_one_bdc.ipynb` and run its cells. `RUN_DIR = "latest"`
+   picks your newest finished real run; paste a run folder instead to pin a
+   specific run. It supports baseline summaries, cohort filters, subgroup
    comparisons, per-study longitudinal summaries, and configurable continuous
    summaries. It exports tables and figures plus analysis settings and
    participant selection counts.
