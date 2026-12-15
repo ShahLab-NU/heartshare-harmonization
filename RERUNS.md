@@ -16,14 +16,16 @@ git -C heartshare-rerun checkout --detach NOTEBOOK_TAG_OR_COMMIT
 
 Copy those notebooks into a new personal analysis folder. Set `RELEASE_VERSION`
 to the exact historical version, use the preserved release folder and source
-data, and start a fresh kernel. Write outputs to a new folder.
+data, and start a fresh kernel. Write outputs to a new folder. Releases before
+v1.0.0 are under `/sbgenomics/project-files/x01_harmonization`; set
+`RELEASE_ROOT` to that folder for them.
 
 The archived pre-update public revision is
 `763e45cc3ef4d0404aca12c7562acbd52ec30ae0` (schema 1.1 notebooks). This is not
 proof that every older analysis used that commit; prefer its saved provenance.
 
 Some BDC release archives also contain notebook snapshots as a recovery option;
-the v0.1.5 and v0.1.6 archives do not. Copy any snapshot into your personal Data Studio
+the v0.1.5, v0.1.6 and v1.0.0 archives do not. Copy any snapshot into your personal Data Studio
 workspace before editing or running. The public notebook repository is the
 normal distribution channel; shared
 Project Files are not a shared editable notebook workspace.

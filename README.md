@@ -5,41 +5,55 @@ Personal runner notebooks for HeartShare harmonization on BioData Catalyst
 their own Data Studio analysis workspace. Shared Project Files hold the release
 and study data; do not edit or run the shared archived notebook copies there.
 
-> **Status: released for analysis (v0.1.6).** Use these outputs to explore the
-> data and plan analyses. v1.0.0, the first release for publication, will
-> follow. Manuscripts and abstracts should use v1.0.0 once it is available and
-> follow the [HeartShare publications policy](https://amphf.org/for-scientists/publications/).
-> Read the release notes first, especially the known limitations, and record
-> the release version, runtime and notebook commit with your results.
+> **Status: v1.0.0, the first HeartShare release for harmonizing the X01
+> datasets.** Any data generated with these notebooks should follow IRB and
+> dbGaP guidelines for data safety and security, and the use of any data in
+> manuscripts and abstracts needs to follow the
+> [HeartShare publications policy](https://amphf.org/for-scientists/publications/).
+> Read the release notes first, especially the known limits, and record the
+> release version, runtime and notebook commit with your results.
+
+New to these notebooks? [WALKTHROUGH.md](WALKTHROUGH.md) takes you through a
+first run, from harmonizing one small study to a Table 1 with figures.
+
+## Keep HeartShare data on BDC
+
+Work with HeartShare data only inside BDC. Don't download participant-level
+data: the source files, `harmonized_long.csv`, `harmonized_lineage.parquet`, or
+any subset or copy of them. Table One exports are summary results; before
+taking any out of BDC, follow the rules in the
+[walkthrough](WALKTHROUGH.md).
 
 ## Read the release notes first
 
 The release notes are in the release folder on BDC:
 
 ```text
-/sbgenomics/project-files/x01_harmonization/v0.1.6/RELEASE_NOTES.md
+/sbgenomics/project-files/Dataset_Harmonization/v1.0.0/RELEASE_NOTES.md
 ```
 
-They describe the 13 studies, the variables, the output table, what to know
-before analyzing, and the known limitations. A few points change results if
-missed:
+They describe the 14 studies, the variables, the output table, what to know
+when analyzing, and the known limits. A few points change results if missed:
 
 - **Analyze one measurement context at a time.** Blood pressure (by position
   and timing), ejection fraction (by method), and some labs (local versus core
   laboratory) have more than one way of being measured. The
   `measurement_context` column tells them apart, and Table One gives each
   context its own row.
-- **`hf_phenotype` is the cohort each study enrolled or assigned at baseline**,
-  not a classification from measured ejection fraction. It is available for
-  every study except CATHGEN. Each row's
-  `measurement_context` names the `assignment_method`. Use measured ejection
-  fraction when an analysis needs a specific threshold.
+- **`hf_phenotype` is a baseline assignment**, from enrollment criteria, study
+  groups or source flags, not a classification from measured ejection fraction.
+  Each row's `measurement_context` names the `assignment_method`. CATHGEN has
+  none. Use measured ejection fraction when an analysis needs a specific
+  threshold.
 - **Race in HFN-IRONOUT and SCAN-MP comes from a two-way source grouping**
-  (White vs Black/Other; Black vs Non-Black). Unknown means "reported as
-  Black/Other" (IRONOUT) or "Non-Black or not reported" (SCAN-MP). Do not drop
-  Unknown in these studies.
+  (White vs Black/Other; Black vs Non-Black). The second group is exported as
+  Unknown. Do not drop Unknown in these studies.
 - **TOPCAT follow-up medications can be carried forward** from the last
   recorded visit; see [Carried-forward values](#carried-forward-values-output-schema-13).
+- **Some rows have no visit label** (`timepoint` is empty), and a filter on
+  `timepoint` drops them. They include results in the crossover trials
+  HFN-INDIE and HFN-NEAT that are given both by visit and by treatment period;
+  use one set or the other, or each result is counted twice.
 - **Some probable recording errors are kept, with a flag.** For example, TOPCAT
   albumin values of 30 or more in a g/dL field are kept as recorded, and the
   lineage file marks them with a `VALUE FLAG:` note. These flags are not a
@@ -52,45 +66,40 @@ Start your own BDC Data Studio analysis and open a JupyterLab terminal:
 ```bash
 cd /sbgenomics/workspace
 git clone https://github.com/ShahLab-NU/heartshare-harmonization.git
-mkdir -p heartshare-analysis-v0.1.6-runtime-r1-1
-cp heartshare-harmonization/notebooks/*.ipynb heartshare-analysis-v0.1.6-runtime-r1-1/
-git -C heartshare-harmonization rev-parse HEAD > heartshare-analysis-v0.1.6-runtime-r1-1/notebook_commit.txt
-cp heartshare-harmonization/notebook_compatibility.json heartshare-analysis-v0.1.6-runtime-r1-1/
+mkdir -p heartshare-analysis-v1.0.0
+cp heartshare-harmonization/notebooks/*.ipynb heartshare-analysis-v1.0.0/
+git -C heartshare-harmonization rev-parse HEAD > heartshare-analysis-v1.0.0/notebook_commit.txt
+cp heartshare-harmonization/notebook_compatibility.json heartshare-analysis-v1.0.0/
 ```
 
-Open the notebooks in `heartshare-analysis-v0.1.6-runtime-r1-1/` and edit those
+Open the notebooks in `heartshare-analysis-v1.0.0/` and edit those
 copies. Keep the repository checkout clean so updates do not conflict with your
 settings or saved notebook outputs. Save your working notebooks and provenance
 with your results before ending the Data Studio analysis.
 
 ## Select the matching release
 
-This notebook set was tested with the **v0.1.6 runtime r1 bundle** (`v0.1.6-runtime-r1`). Its
-runtime SHA-256 is recorded in [notebook_compatibility.json](notebook_compatibility.json).
-The matching release must be uploaded under:
+This notebook set is for the **v1.0.0 release and its runtime** (`v1.0.0`). The
+runtime's SHA-256 is recorded in [notebook_compatibility.json](notebook_compatibility.json).
+The release is in both HeartShare BDC projects, `biodatacatalyst/heartshare-non-profit`
+and `biodatacatalyst/heartshare-commercial`, at the same path:
 
 ```text
-/sbgenomics/project-files/x01_harmonization/v0.1.6/
+/sbgenomics/project-files/Dataset_Harmonization/v1.0.0/
 ```
 
-Releases published on BDC so far: v0.1.3, v0.1.5 and v0.1.6. (v0.1.4 was
-prepared but never published.)
-
-In the harmonization notebook's first configuration cell, set:
+In the harmonization notebook's first configuration cell:
 
 ```python
-RELEASE_ROOT = "/sbgenomics/project-files/x01_harmonization"
-RELEASE_VERSION = "v0.1.6"
+RELEASE_ROOT = "/sbgenomics/project-files/Dataset_Harmonization"
+RELEASE_VERSION = "v1.0.0"
 ```
 
-The harmonization notebook defaults to `"v0.1.6"`. Keep that explicit version
-for this bundle; changing it selects a different release. Both notebooks accept
-runtime output schemas 1.1, 1.2, and 1.3, but Table One additionally requires the `table_one/analysis/1` capability.
-The earlier schema12_r2 runtime does not provide it. Keep the checksum checks
-intact; install the matching release rather than bypassing a compatibility error.
-Notebooks older than commit `e9c09bf` (including the v0.1.3 notebooks) accept only
-1.1 and 1.2 and refuse this runtime with a schema mismatch; update your checkout
-rather than editing the check.
+These are the defaults. Keep the explicit version; changing it selects a
+different release. Both notebooks accept runtime output schemas 1.1, 1.2 and
+1.3 (v1.0.0 writes 1.3), and Table One also requires the
+`table_one/analysis/1` capability. Keep the checksum checks intact; install the
+matching release rather than bypassing a compatibility error.
 
 ## Carried-forward values (output schema 1.3)
 
@@ -107,42 +116,20 @@ include carried-forward values. To summarize recorded values only, remove rows
 with `value_origin == "carried_forward"` from `harmonized_long.csv` before
 building the table.
 
-## New in v0.1.6
+## Coming from earlier notebooks
 
-- **No change to the harmonized data.** Mappings and variable definitions are
-  the same as in v0.1.5, and full runs produce the same rows.
-- **Fixed: some HFN-EXACT echocardiography selections stopped the run.** In
-  v0.1.5, selecting `lvef`, `lv_mass`, `lvedd`, `lvesd`,
-  `interventricular_septum_thickness` or `lv_posterior_wall_thickness` without
-  both `interventricular_septum_thickness` and `lvedd` failed with
-  "source_condition variable 'ivsd' is not present in the source frame". These
-  selections now run. The v0.1.5 workaround of adding those two variables is no
-  longer needed.
-- **New: compare two releases on BDC.** Run the harmonization notebook's setup
-  cells with `RELEASE_VERSION = "v0.1.6"`, then add a cell:
-
-  ```python
-  from heartshare_harmonization.release_consistency import main as check_releases
-
-  check_releases([
-      "check", "--old", "v0.1.5", "--new", "v0.1.6", "--baseline-only",
-      "--output-dir", "/sbgenomics/workspace/output-files/consistency_v0.1.5_v0.1.6",
-  ])
-  ```
-
-  It reports, per study and variable, whether output changed and whether the
-  release files explain the change. The report holds aggregate results only.
-  Every study and variable should come back `same` between v0.1.5 and v0.1.6.
-  The release notes describe the options.
-
-### Coming from v0.1.3 notebooks
-
-- HFN-EXACT, HFN-RELAX and SCAN-MP record atrial fibrillation and flutter
-  together, so their history is in `afib_flutter_hx`, not `afib_hx`. Add
-  `afib_flutter_hx` to saved `VARIABLES` lists that name `afib_hx`. HFN-FIGHT
-  and HFN-NEAT record the two separately and export both.
-- `pap_diastolic`, `pap_mean`, `pcwp` and `subcohort` are no longer in the
-  release. Remove them from saved `VARIABLES` lists.
+- **The release moved.** v1.0.0 is in the two HeartShare projects above, under
+  `Dataset_Harmonization`. Saved notebooks that set `RELEASE_ROOT` to
+  `/sbgenomics/project-files/x01_harmonization` will not find it; copy the new
+  notebooks into a new analysis folder instead.
+- **WISE is added**, as study `"WISE"`: age, sex, race, ethnicity,
+  heart-failure history and HF phenotype only.
+- **Variable names are unchanged.** Saved `DOMAINS` and `VARIABLES` lists still
+  work.
+- **Fixed: Step 6 could overstate participant counts** when a run combined
+  TOPCAT or SCAN-MP with other studies, with a pandas `DtypeWarning`. It now
+  reads participant IDs as text. The output files and Table One were not
+  affected.
 
 ## Choose domains and individual variables
 
@@ -212,8 +199,13 @@ recorded commit or release tag rather than pulling the latest scripts. See
 ## Questions and problems
 
 Contact Ryan Sisk (r-sisk@northwestern.edu) or open an issue here. Include the
-notebook commit, release/runtime version, study and variable, and relevant error
-output, with participant-level values removed. This repository contains no
+notebook commit, release/runtime version, the studies and variables you
+selected, and the relevant error output. Issues here are public: never include
+participant-level values or participant IDs.
+
+If you need a variable that isn't harmonized, you may need to merge it into
+your output yourself, inside BDC, using `source_participant_id`. If you think
+it should be harmonized, let us know. This repository contains no
 study data, mappings, standards library, or runtime archives.
 
 ## License
