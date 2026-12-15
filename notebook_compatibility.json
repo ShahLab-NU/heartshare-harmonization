@@ -9,7 +9,7 @@
   },
   "release_archive": {
     "name": "heartshare_bdc_release_v1.0.0.zip",
-    "sha256": "pending: filled in when v1.0.0 is finalized"
+    "sha256": "46c958d106fbdc75d81c6fccdf05d019c7c1ee30eb988e29d7ddff98a49a6371"
   },
   "supported_output_schemas": [
     "1.1",
@@ -29,7 +29,7 @@
   },
   "notebook_repository": "https://github.com/ShahLab-NU/heartshare-harmonization",
   "proposed_notebook_tag": "v1.0.0",
-  "publication_status": "pending: filled in after v1.0.0 is uploaded to both HeartShare BDC projects and tested there",
+  "publication_status": "pending: uploaded to both HeartShare BDC projects on 2026-12-15; filled in after it is tested there",
   "runtime_source_git_sha": "676525e2d84046f5bc1f5aaf64642ebfd7b929fd",
   "notebook_revision": "v1.0.0",
   "previous_notebook_tag": "candidate/v0.1.6-runtime-r1-1",
