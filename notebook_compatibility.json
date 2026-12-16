@@ -1,15 +1,15 @@
 {
-  "candidate_revision": "v0.1.6-runtime-r1",
-  "release_version": "v0.1.6",
+  "candidate_revision": "v1.0.0",
+  "release_version": "v1.0.0",
   "runtime_bundle": {
-    "path": "runtime/heartshare_bdc_runtime_v0.1.6-runtime-r1.zip",
-    "sha256": "cb5a76567c58c942fe812b6c5dfab8a7388d3d36bf14c4a26d4c9645396e4f33",
-    "runtime_version": "v0.1.6-runtime-r1",
+    "path": "runtime/heartshare_bdc_runtime_v1.0.0.zip",
+    "sha256": "cab4e3462acb4ffe1e6ed894840f8b183bbae6a039665d38e29871b83af5faa5",
+    "runtime_version": "v1.0.0",
     "output_schema_version": "1.3"
   },
   "release_archive": {
-    "name": "heartshare_bdc_release_v0.1.6.zip",
-    "sha256": "f22d71002cf7411003c2f39d94dafa4006d612bad7545fadddf5b54b0c951ad1"
+    "name": "heartshare_bdc_release_v1.0.0.zip",
+    "sha256": "46c958d106fbdc75d81c6fccdf05d019c7c1ee30eb988e29d7ddff98a49a6371"
   },
   "supported_output_schemas": [
     "1.1",
@@ -21,29 +21,18 @@
   ],
   "notebooks": {
     "heartshare_harmonize_bdc.ipynb": {
-      "sha256": "87f9317a682cae1181786a4f9829eb5a13ec535593a715ab664317ad44e14776"
+      "sha256": "e399fe57e628da5e3ffdd2743ed3e1ed51899777fc5d0489cf70aef50a551016"
     },
     "heartshare_table_one_bdc.ipynb": {
-      "sha256": "0789889aac3c4dc69185e496d5cdf3dd075cc4706e45faa34b3e84dbd73cdb7c"
+      "sha256": "7520e00083615515b328333ddd7af09c2787a368a3587fece5f82d432cd645c3"
     }
   },
   "notebook_repository": "https://github.com/ShahLab-NU/heartshare-harmonization",
-  "proposed_notebook_tag": "candidate/v0.1.6-runtime-r1-1",
-  "publication_status": "Released for analysis on BDC (v0.1.6) and validated in BDC Data Studio. v1.0.0 will be the first release for publication.",
-  "runtime_source_git_sha": "238a27c439baa0820fa8ca12d16037a579a3ee9c",
-  "notebook_revision": "v0.1.6-runtime-r1-1",
-  "previous_notebook_tag": "candidate/v0.1.5-runtime-r2-1",
-  "previous_notebook_commit": "e956fbabeca2ed404f19d27578ed1de199261712",
-  "validation": {
-    "environment": "BDC Data Studio (JupyterLab) in the HeartShare BDC project, 2026-11-23 to 2026-11-24, with the uploaded v0.1.6 release archive beside the published v0.1.5 release",
-    "runtime_sha256": "cb5a76567c58c942fe812b6c5dfab8a7388d3d36bf14c4a26d4c9645396e4f33",
-    "checks": [
-      "release_manager verify v0.1.6 against v0.1.5: 67 of 67 checks passed; same source datasets as v0.1.5 (none added, removed or moved)",
-      "release_consistency v0.1.5 to v0.1.6, baseline only: PASS, all 1,366 study-variable pairs identical",
-      "release_consistency v0.1.5 to v0.1.6, all visits: PASS, all 1,413 study-variable pairs identical",
-      "Harmonization notebook: dry run, then the full run with the default selection, completes",
-      "Table One notebook runs on that output",
-      "HFN-EXACT with only lv_mass and lvef selected completes (this selection stopped with an error in v0.1.5)"
-    ]
-  }
+  "proposed_notebook_tag": "v1.0.0",
+  "publication_status": "pending: uploaded to both HeartShare BDC projects on 2026-12-15; filled in after it is tested there",
+  "runtime_source_git_sha": "676525e2d84046f5bc1f5aaf64642ebfd7b929fd",
+  "notebook_revision": "v1.0.0",
+  "previous_notebook_tag": "candidate/v0.1.6-runtime-r1-1",
+  "previous_notebook_commit": "bcaaa504c1d9aa919c4f94a63756610048b11544",
+  "validation": "pending: BDC Data Studio checks with the uploaded v1.0.0 release"
 }
