@@ -29,10 +29,18 @@
   },
   "notebook_repository": "https://github.com/ShahLab-NU/heartshare-harmonization",
   "proposed_notebook_tag": "v1.0.0",
-  "publication_status": "pending: uploaded to both HeartShare BDC projects on 2026-12-15; filled in after it is tested there",
+  "publication_status": "Released on BDC (v1.0.0), the first HeartShare release for harmonizing the X01 datasets, in both HeartShare BDC projects, and validated in BDC Data Studio in each.",
   "runtime_source_git_sha": "676525e2d84046f5bc1f5aaf64642ebfd7b929fd",
   "notebook_revision": "v1.0.0",
   "previous_notebook_tag": "candidate/v0.1.6-runtime-r1-1",
   "previous_notebook_commit": "bcaaa504c1d9aa919c4f94a63756610048b11544",
-  "validation": "pending: BDC Data Studio checks with the uploaded v1.0.0 release"
+  "validation": {
+    "environment": "BDC Data Studio (JupyterLab, Python 3.11) in biodatacatalyst/heartshare-non-profit and biodatacatalyst/heartshare-commercial, 2026-12-18, with the uploaded v1.0.0 release and the notebooks at commit 8637f78a48dc8d63a2122e9e9816a1b1acd3ed92 (the notebook files have not changed since)",
+    "runtime_sha256": "cab4e3462acb4ffe1e6ed894840f8b183bbae6a039665d38e29871b83af5faa5",
+    "checks": [
+      "release_manager verify v1.0.0 in each project: 70 of 70 checks passed; all 281 mounted source files match the catalog's SHA-256 and size; every release file matches its manifest checksum",
+      "Harmonization notebook in each project: dry run, then the full run with the default selection, completes",
+      "Table One notebook in each project runs on that output"
+    ]
+  }
 }
